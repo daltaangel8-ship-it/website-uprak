@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechTure Site — Pengaturan & Konversi Suhu Tuban</title>
+  <!-- Memuat font Inter untuk isi web serta font Great Vibes & Cormorant Garamond untuk keterangan di bawah logo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Memuat Tailwind CSS untuk tata letak yang rapi dan responsif -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            estetik: ['"Great Vibes"', 'cursive'],
+            aksen: ['"Cormorant Garamond"', 'serif'],
+          },
+          colors: {
+            maroon: {
+              950: '#32070d',
+              900: '#4a0e17',
+              800: '#5c121e',
+              700: '#781828',
+            },
+            krem: '#fff8f2',
+            lembut: '#fdecec',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Latar belakang utama warna merah maroon */
+    body {
+      background-color: #4a0e17;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+ 
+    /* ==================== ANIMASI TRANSFORMASI GEOMETRI LOGO ==================== */
+    /* 1. Translasi: bergeser ke kiri dan kanan lalu kembali ke tengah */
+    @keyframes gerakTranslasi {
+      0% {
+        transform: translateX(0px);
+      }
+      30% {
+        transform: translateX(-68px);
+      }
+      70% {
+        transform: translateX(68px);
+      }
+      100% {
+        transform: translateX(0px);
+      }
+    }
+ 
+    /* 2. Dilatasi: membesar lalu kembali ke ukuran normal */
+    @keyframes gerakDilatasi {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.35);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+ 
+    /* 3. Refleksi: pencerminan horizontal lalu kembali normal */
+    @keyframes gerakRefleksi {
+      0% {
+        transform: scaleX(1);
+      }
+      50% {
+        transform: scaleX(-1);
+      }
+      100% {
+        transform: scaleX(1);
+      }
+    }
+ 
+    /* 4. Rotasi: berputar 360 derajat penuh */
+    @keyframes gerakRotasi {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+ 
+    .kelas-translasi {
+      animation: gerakTranslasi 1.15s ease-in-out forwards;
+    }
+ 
+    .kelas-dilatasi {
+      animation: gerakDilatasi 1.15s ease-in-out forwards;
+    }
+ 
+    .kelas-refleksi {
+      animation: gerakRefleksi 1.15s ease-in-out forwards;
+    }
+ 
+    .kelas-rotasi {
+      animation: gerakRotasi 1.15s ease-in-out forwards;
+    }
+ 
+    /* Gaya teks estetik di bawah logo pembuka dengan ruang yang cukup agar tidak terpotong */
+    @keyframes munculEstetik {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+ 
+    .wadah-keterangan-logo {
+      overflow: visible;
+      padding: 16px 28px 20px;
+      margin-top: 24px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+ 
+    .judul-logo-estetik {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 6.5vw, 3.4rem);
+      line-height: 1.45;
+      padding: 8px 20px 10px;
+      overflow: visible;
+      display: inline-block;
+      background: linear-gradient(120deg, #fff8f2 0%, #fde68a 52%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(251, 191, 36, 0.25)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+      animation: munculEstetik 0.9s ease-out forwards;
+    }
+ 
+    .subjudul-logo-estetik {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      line-height: 1.55;
+      padding: 4px 12px 6px;
+      overflow: visible;
+      display: inline-block;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 14px rgba(251, 191, 36, 0.2);
+      animation: munculEstetik 1.15s ease-out forwards;
+    }
+ 
+    /* ==================== PENGATUR SUHU TUBAN (24°C KIRI - 38°C KANAN) ==================== */
+    input[type="range"].slider-tuban {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      /* Kiri 24°C lebih dingin ke kanan 38°C lebih panas */
+      background: linear-gradient(90deg, #38bdf8 0%, #2dd4bf 35%, #fbbf24 70%, #ef4444 100%);
+      outline: none;
+      cursor: pointer;
+    }
+ 
+    input[type="range"].slider-tuban::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff8f2;
+      border: 4px solid #4a0e17;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+ 
+    input[type="range"].slider-tuban::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+ 
+    input[type="range"].slider-tuban::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff8f2;
+      border: 4px solid #4a0e17;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+ 
+    /* Putaran halus roda diagram lingkaran */
+    #roda-lingkaran {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+ 
+    /* Label teks di dalam lingkaran tetap tegak agar gampang dibaca */
+    .teks-tetap-tegak {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+ 
+    .efek-muncul {
+      animation: munculPelan 0.3s ease-out;
+    }
+ 
+    @keyframes munculPelan {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-300 selection:text-maroon-950">
+ 
+  <!-- ===================================================================== -->
+  <!-- 1. LAYAR AWALAN: LOGO UNSUR SUHU BERANIMASI + KETERANGAN ESTETIK     -->
+  <!-- ===================================================================== -->
+  <div
+    id="layar-awalan"
+    onclick="masukKeBeranda()"
+    title="Klik untuk langsung masuk"
+    class="fixed inset-0 z-50 bg-maroon-900 flex flex-col items-center justify-center px-6 py-10 overflow-visible cursor-pointer transition-opacity duration-500"
+  >
+    <!-- Logo SVG modern berunsur suhu (bukan kotak) yang mengalami translasi, dilatasi, refleksi, dan rotasi -->
+    <div id="logo-animasi" class="flex items-center justify-center overflow-visible pointer-events-none">
+      <svg class="w-32 h-32 sm:w-36 sm:h-36 drop-shadow-2xl" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cincinSuhuAwalan" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="50%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#fb7185" />
+          </linearGradient>
+          <linearGradient id="cairanTermoAwalan" x1="80" y1="40" x2="80" y2="112" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fbbf24" />
+            <stop offset="55%" stop-color="#f97316" />
+            <stop offset="100%" stop-color="#e11d48" />
+          </linearGradient>
+        </defs>
+ 
+        <!-- Cincin luar gradasi dingin-hangat -->
+        <circle cx="80" cy="80" r="62" stroke="url(#cincinSuhuAwalan)" stroke-width="5.5" stroke-dasharray="310 80" stroke-linecap="round" />
+ 
+        <!-- Lingkaran dalam krem -->
+        <circle cx="80" cy="80" r="49" fill="#fff8f2" fill-opacity="0.96" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.6" />
+ 
+        <!-- Garis skala suhu kiri dan kanan -->
+        <line x1="54" y1="54" x2="61" y2="54" stroke="#5c121e" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+        <line x1="56" y1="66" x2="61" y2="66" stroke="#5c121e" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+        <line x1="54" y1="78" x2="61" y2="78" stroke="#5c121e" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+ 
+        <line x1="99" y1="54" x2="106" y2="54" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+        <line x1="99" y1="66" x2="104" y2="66" stroke="#f97316" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+        <line x1="99" y1="78" x2="106" y2="78" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+ 
+        <!-- Termometer di tengah -->
+        <rect x="74.5" y="38" width="11" height="48" rx="5.5" fill="#fdecec" stroke="#4a0e17" stroke-width="3" />
+        <rect x="77.5" y="54" width="5" height="33" rx="2.5" fill="url(#cairanTermoAwalan)" />
+        <circle cx="80" cy="96" r="13" fill="url(#cairanTermoAwalan)" stroke="#4a0e17" stroke-width="3" />
+        <circle cx="76" cy="92" r="3.5" fill="#fff8f2" fill-opacity="0.85" />
+      </svg>
+    </div>
+ 
+    <!-- Keterangan estetik di bawah logo dengan ruang yang cukup agar tidak terpotong -->
+    <div class="wadah-keterangan-logo pointer-events-none select-none">
+      <div class="judul-logo-estetik">
+        TechTure Site
+      </div>
+      <div class="flex items-center justify-center gap-2.5 mt-1 overflow-visible">
+        <span class="h-px w-8 bg-gradient-to-r from-transparent to-amber-300/70"></span>
+        <span class="subjudul-logo-estetik font-medium">
+          by Syafa and Angel
+        </span>
+        <span class="h-px w-8 bg-gradient-to-l from-transparent to-amber-300/70"></span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===================================================================== -->
+  <!-- 2. TAMPILAN UTAMA TECHTURE SITE                                      -->
+  <!-- ===================================================================== -->
+  <div id="konten-utama" class="hidden min-h-screen flex flex-col">
+ 
+    <!-- Header & Navigasi: "Beranda", "Konversi", dan "Lihat Logo" -->
+    <header class="bg-maroon-950/95 border-b border-amber-400/25 sticky top-0 z-30 backdrop-blur-sm">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Logo Unsur Suhu & Nama Situs -->
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="cincinHeaderSuhu" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="50%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#fb7185" />
+              </linearGradient>
+              <linearGradient id="cairanHeaderTermo" x1="80" y1="42" x2="80" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#e11d48" />
+              </linearGradient>
+            </defs>
+            <circle cx="80" cy="80" r="62" stroke="url(#cincinHeaderSuhu)" stroke-width="7" stroke-dasharray="310 80" stroke-linecap="round" />
+            <circle cx="80" cy="80" r="47" fill="#fff8f2" />
+            <rect x="74.5" y="40" width="11" height="44" rx="5.5" fill="#fdecec" stroke="#4a0e17" stroke-width="3.2" />
+            <rect x="77.5" y="56" width="5" height="29" rx="2.5" fill="url(#cairanHeaderTermo)" />
+            <circle cx="80" cy="95" r="12.5" fill="url(#cairanHeaderTermo)" stroke="#4a0e17" stroke-width="3.2" />
+            <circle cx="76.5" cy="91.5" r="3" fill="#fff8f2" fill-opacity="0.85" />
+          </svg>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-krem tracking-tight leading-tight">
+              TechTure Site
+            </h1>
+            <p class="text-xs text-amber-300 font-medium">
+              Suhu Tuban
+            </p>
+          </div>
+        </div>
+ 
+        <!-- Tombol Navigasi Beranda, Konversi, dan Lihat Logo -->
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Navigasi">
+          <button
+            id="tab-beranda"
+            type="button"
+            onclick="bukaTab('beranda')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-maroon-950 shadow transition cursor-pointer"
+          >
+            Beranda
+          </button>
+          <button
+            id="tab-konversi"
+            type="button"
+            onclick="bukaTab('konversi')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-maroon-800 text-krem hover:bg-maroon-700 border border-krem/20 transition cursor-pointer"
+          >
+            Konversi
+          </button>
+          <button
+            type="button"
+            onclick="lihatLogo()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-krem/15 text-amber-300 hover:bg-krem/25 border border-amber-300/40 transition cursor-pointer"
+          >
+            Lihat Logo
+          </button>
+        </nav>
+      </div>
+    </header>
+ 
+    <!-- Isi Halaman -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+ 
+      <!-- ==================== TAB BERANDA ==================== -->
+      <section id="bagian-beranda" class="efek-muncul space-y-6">
+ 
+        <!-- Pengatur Suhu Tuban (24°C kiri lebih dingin sampai 38°C kanan lebih panas) -->
+        <div class="bg-krem rounded-3xl p-5 sm:p-7 shadow-xl border-2 border-amber-400/70">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-maroon-900 text-amber-300 mb-1.5">
+                Tuban
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-maroon-900">
+                Pengaturan Suhu di Tuban
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
+                Geser ke kiri untuk suhu lebih dingin (24°C) dan ke kanan untuk suhu lebih panas (38°C).
+              </p>
+            </div>
+ 
+            <!-- Angka Derajat Celcius Aktif + Tombol Geser -1°C / +1°C -->
+            <div class="flex items-center gap-2.5 bg-lembut px-4 py-2.5 rounded-2xl border border-maroon-900/15 self-start sm:self-auto">
+              <button
+                type="button"
+                onclick="ubahSuhuLangkah(-1)"
+                class="w-9 h-9 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-krem font-extrabold text-base flex items-center justify-center transition cursor-pointer"
+                aria-label="Kurangi suhu 1 derajat Celcius"
+              >
+                −
+              </button>
+              <div class="text-center min-w-[84px]">
+                <div id="angka-derajat-aktif" class="text-2xl sm:text-3xl font-extrabold text-maroon-900 leading-none">
+                  31°C
+                </div>
+                <div id="status-suhu-singkat" class="text-[11px] font-bold text-maroon-700 mt-1">
+                  Hangat Pesisir
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="ubahSuhuLangkah(1)"
+                class="w-9 h-9 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-krem font-extrabold text-base flex items-center justify-center transition cursor-pointer"
+                aria-label="Tambah suhu 1 derajat Celcius"
+              >
+                +
+              </button>
+            </div>
+          </div>
+ 
+          <!-- Slider Range 24°C (kiri) sampai 38°C (kanan) -->
+          <div>
+            <input
+              id="slider-suhu-tuban"
+              type="range"
+              min="24"
+              max="38"
+              value="31"
+              oninput="aturSuhuTuban(this.value)"
+              class="slider-tuban"
+              aria-label="Pengatur suhu Tuban dari 24 derajat Celcius sampai 38 derajat Celcius"
+            />
+            <div class="flex justify-between items-center text-xs sm:text-sm font-bold mt-2.5">
+              <span class="text-sky-800 bg-sky-100 px-2.5 py-1 rounded-lg">
+                24°C
+              </span>
+              <span class="text-red-700 bg-red-100 px-2.5 py-1 rounded-lg">
+                38°C
+              </span>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Tata Letak 2 Kolom: Kiri Diagram Lingkaran, Kanan Penjelasan Bagian Aktif -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+ 
+          <!-- Kolom Kiri: Diagram Lingkaran 4 Bagian dengan Tombol Putar Kiri & Kanan -->
+          <div class="lg:col-span-6 bg-krem rounded-3xl p-5 sm:p-6 shadow-xl border border-amber-400/50 flex flex-col items-center justify-between">
+            <div class="w-full text-center mb-1">
+              <h3 class="text-lg font-extrabold text-maroon-900">
+                Diagram Lingkaran Suhu
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600">
+                Putar lingkaran ke kiri atau ke kanan untuk memilih bagian di penunjuk atas.
+              </p>
+            </div>
+ 
+            <!-- Penunjuk Bagian Aktif di Posisi Atas -->
+            <div class="text-xs font-extrabold uppercase tracking-wider text-maroon-950 bg-amber-400 px-3.5 py-1 rounded-full shadow-sm">
+              ▼ Bagian Aktif ▼
+            </div>
+ 
+            <!-- SVG Diagram Lingkaran 4 Kuadran -->
+            <div class="w-full max-w-[340px] aspect-square flex items-center justify-center my-2">
+              <svg viewBox="0 0 360 360" class="w-full h-full select-none" aria-label="Diagram lingkaran 4 bagian">
+                <!-- Roda yang diputar saat tombol Putar Kiri / Putar Kanan ditekan -->
+                <g id="roda-lingkaran">
+                  <!-- Kuadran Atas: Kata Hari Ini -->
+                  <path
+                    d="M 180 180 L 67 67 A 160 160 0 0 1 293 67 Z"
+                    fill="#fbbf24"
+                    stroke="#fff8f2"
+                    stroke-width="4"
+                  />
+                  <!-- Kuadran Kanan: Tips -->
+                  <path
+                    d="M 180 180 L 293 67 A 160 160 0 0 1 293 293 Z"
+                    fill="#781828"
+                    stroke="#fff8f2"
+                    stroke-width="4"
+                  />
+                  <!-- Kuadran Bawah: Kondisi Lingkungan -->
+                  <path
+                    d="M 180 180 L 293 293 A 160 160 0 0 1 67 293 Z"
+                    fill="#0f766e"
+                    stroke="#fff8f2"
+                    stroke-width="4"
+                  />
+                  <!-- Kuadran Kiri: Kondisi Tubuh -->
+                  <path
+                    d="M 180 180 L 67 293 A 160 160 0 0 1 67 67 Z"
+                    fill="#4a0e17"
+                    stroke="#fff8f2"
+                    stroke-width="4"
+                  />
+ 
+                  <!-- Label 4 Bagian (di-counter-rotate agar selalu tegak dan mudah dibaca) -->
+                  <text x="180" y="76" text-anchor="middle" class="teks-tetap-tegak font-bold text-[12px]" fill="#32070d">
+                    <tspan x="180" dy="0">Kata</tspan>
+                    <tspan x="180" dy="15">Hari Ini</tspan>
+                  </text>
+ 
+                  <text x="276" y="184" text-anchor="middle" class="teks-tetap-tegak font-bold text-[13px]" fill="#fff8f2">
+                    Tips
+                  </text>
+ 
+                  <text x="180" y="276" text-anchor="middle" class="teks-tetap-tegak font-bold text-[12px]" fill="#fff8f2">
+                    <tspan x="180" dy="0">Kondisi</tspan>
+                    <tspan x="180" dy="15">Lingkungan</tspan>
+                  </text>
+ 
+                  <text x="84" y="176" text-anchor="middle" class="teks-tetap-tegak font-bold text-[12px]" fill="#fff8f2">
+                    <tspan x="84" dy="0">Kondisi</tspan>
+                    <tspan x="84" dy="15">Tubuh</tspan>
+                  </text>
+                </g>
+ 
+                <!-- Lingkaran tengah menampilkan derajat aktif -->
+                <circle cx="180" cy="180" r="35" fill="#fff8f2" stroke="#4a0e17" stroke-width="4" />
+                <text id="teks-tengah-lingkaran" x="180" y="185" text-anchor="middle" class="font-extrabold text-[14px]" fill="#4a0e17">
+                  31°C
+                </text>
+              </svg>
+            </div>
+ 
+            <!-- Tombol Putar Kiri dan Putar Kanan (tanpa keterangan sudut putar) -->
+            <div class="flex items-center justify-center gap-3 w-full mt-2">
+              <button
+                type="button"
+                onclick="putarDiagram('kiri')"
+                class="flex-1 max-w-[175px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-maroon-900 hover:bg-maroon-800 text-krem shadow transition cursor-pointer"
+              >
+                ← Putar Kiri
+              </button>
+              <button
+                type="button"
+                onclick="putarDiagram('kanan')"
+                class="flex-1 max-w-[175px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-maroon-950 shadow transition cursor-pointer"
+              >
+                Putar Kanan →
+              </button>
+            </div>
+          </div>
+ 
+          <!-- Kolom Kanan: Penjelasan Detail Namun Ringkas (Tanpa Kotak Ringkasan/Rangkuman) -->
+          <div class="lg:col-span-6 bg-krem rounded-3xl p-5 sm:p-7 shadow-xl border border-amber-400/50 flex flex-col justify-center">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-maroon-900/15">
+              <div>
+                <span id="label-topik-aktif" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-maroon-950">
+                  Kata Hari Ini
+                </span>
+                <h3 id="judul-bagian-aktif" class="text-xl sm:text-2xl font-extrabold text-maroon-900 mt-2">
+                  Kata Hari Ini
+                </h3>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-gray-500 block">Suhu Tuban</span>
+                <span id="suhu-di-panel" class="text-xl font-extrabold text-maroon-800">31°C</span>
+              </div>
+            </div>
+ 
+            <div id="isi-penjelasan-aktif" class="mt-5 bg-lembut/85 rounded-2xl p-5 border border-maroon-900/10 text-sm sm:text-base text-gray-800 leading-relaxed space-y-2.5">
+              <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+          </div>
+ 
+        </div>
+      </section>
+ 
+      <!-- ==================== TAB KONVERSI ==================== -->
+      <section id="bagian-konversi" class="hidden efek-muncul space-y-6">
+ 
+        <!-- Kartu Pilihan Satuan Asal & Nilai Utama -->
+        <div class="bg-krem rounded-3xl p-5 sm:p-7 shadow-xl border-2 border-amber-400/70">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-maroon-900 text-amber-300 mb-1.5">
+            Konversi Satuan Suhu
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-maroon-900">
+            Konversi Celcius, Reamur, Fahrenheit & Kelvin
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
+            Pilih satuan asal lalu masukkan angka, atau langsung ubah angka pada kotak satuan mana pun di bawah.
+          </p>
+ 
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+            <div class="md:col-span-2">
+              <label for="input-suhu-utama" class="block text-sm font-bold text-maroon-900 mb-1.5">
+                Masukkan Nilai Suhu
+              </label>
+              <input
+                id="input-suhu-utama"
+                type="number"
+                step="any"
+                value="31"
+                oninput="konversiDariUtama()"
+                class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-maroon-900/20 focus:border-maroon-800 focus:outline-none text-lg font-bold text-gray-900"
+              />
+            </div>
+ 
+            <div>
+              <label for="pilih-satuan-utama" class="block text-sm font-bold text-maroon-900 mb-1.5">
+                Satuan Asal
+              </label>
+              <select
+                id="pilih-satuan-utama"
+                onchange="konversiDariUtama()"
+                class="w-full px-4 py-3.5 rounded-2xl bg-white border-2 border-maroon-900/20 focus:border-maroon-800 focus:outline-none text-base font-bold text-gray-900 cursor-pointer"
+              >
+                <option value="C" selected>Celcius (°C)</option>
+                <option value="R">Reamur (°R)</option>
+                <option value="F">Fahrenheit (°F)</option>
+                <option value="K">Kelvin (K)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- 4 Kotak Input & Hasil Langsung untuk Celcius, Reamur, Fahrenheit, dan Kelvin -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Celcius -->
+          <div class="bg-krem rounded-2xl p-5 shadow-lg border-b-4 border-amber-400">
+            <label for="kotak-c" class="block text-xs font-extrabold uppercase text-maroon-900 mb-2">
+              Celcius (°C)
+            </label>
+            <input
+              id="kotak-c"
+              type="number"
+              step="any"
+              oninput="konversiDariKotak('C')"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-maroon-900/15 focus:border-maroon-800 focus:outline-none text-xl font-extrabold text-maroon-900"
+            />
+          </div>
+ 
+          <!-- Reamur -->
+          <div class="bg-krem rounded-2xl p-5 shadow-lg border-b-4 border-maroon-700">
+            <label for="kotak-r" class="block text-xs font-extrabold uppercase text-maroon-900 mb-2">
+              Reamur (°R)
+            </label>
+            <input
+              id="kotak-r"
+              type="number"
+              step="any"
+              oninput="konversiDariKotak('R')"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-maroon-900/15 focus:border-maroon-800 focus:outline-none text-xl font-extrabold text-maroon-900"
+            />
+          </div>
+ 
+          <!-- Fahrenheit -->
+          <div class="bg-krem rounded-2xl p-5 shadow-lg border-b-4 border-teal-600">
+            <label for="kotak-f" class="block text-xs font-extrabold uppercase text-maroon-900 mb-2">
+              Fahrenheit (°F)
+            </label>
+            <input
+              id="kotak-f"
+              type="number"
+              step="any"
+              oninput="konversiDariKotak('F')"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-maroon-900/15 focus:border-maroon-800 focus:outline-none text-xl font-extrabold text-maroon-900"
+            />
+          </div>
+ 
+          <!-- Kelvin -->
+          <div class="bg-krem rounded-2xl p-5 shadow-lg border-b-4 border-maroon-950">
+            <label for="kotak-k" class="block text-xs font-extrabold uppercase text-maroon-900 mb-2">
+              Kelvin (K)
+            </label>
+            <input
+              id="kotak-k"
+              type="number"
+              step="any"
+              oninput="konversiDariKotak('K')"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-maroon-900/15 focus:border-maroon-800 focus:outline-none text-xl font-extrabold text-maroon-900"
+            />
+          </div>
+        </div>
+ 
+        <!-- Langkah Cara Menghitung / Rumus Perhitungan -->
+        <div class="bg-krem rounded-3xl p-5 sm:p-7 shadow-xl border border-amber-400/50">
+          <h3 class="text-lg sm:text-xl font-extrabold text-maroon-900 mb-1">
+            Cara Menghitung
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-4">
+            Langkah dan rumus perhitungan sederhana untuk setiap satuan:
+          </p>
+ 
+          <div id="langkah-hitung" class="space-y-3 text-sm text-gray-800">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+ 
+      </section>
+ 
+    </main>
+ 
+    <!-- Footer Sederhana -->
+    <footer class="bg-maroon-950/95 text-krem/80 text-xs py-4 px-4 text-center border-t border-krem/10">
+      TechTure Site — Suhu Tuban
+    </footer>
+  </div>
+ 
+  <script>
+    // =========================================================================
+    // 1. ANIMASI AWALAN (TRANSLASI -> DILATASI -> REFLEKSI -> ROTASI)
+    // =========================================================================
+    let kumpulanTimer = [];
+ 
+    function jalankanAnimasiLogo() {
+      // Bersihkan timer lama bila tombol "Lihat Logo" ditekan berulang
+      kumpulanTimer.forEach(function (t) {
+        clearTimeout(t);
+      });
+      kumpulanTimer = [];
+ 
+      const layarAwalan = document.getElementById('layar-awalan');
+      const kontenUtama = document.getElementById('konten-utama');
+      const logo = document.getElementById('logo-animasi');
+ 
+      layarAwalan.classList.remove('hidden', 'opacity-0');
+      layarAwalan.classList.add('flex', 'opacity-100');
+      kontenUtama.classList.add('hidden');
+ 
+      const daftarKelas = [
+        'kelas-translasi',
+        'kelas-dilatasi',
+        'kelas-refleksi',
+        'kelas-rotasi',
+      ];
+ 
+      function putarTahap(indeks) {
+        logo.classList.remove('kelas-translasi', 'kelas-dilatasi', 'kelas-refleksi', 'kelas-rotasi');
+        // Memaksa browser memuat ulang animasi agar berjalan dari awal
+        void logo.offsetWidth;
+        logo.classList.add(daftarKelas[indeks]);
+      }
+ 
+      // 1. Translasi (0 detik)
+      putarTahap(0);
+      // 2. Dilatasi (1,15 detik)
+      kumpulanTimer.push(setTimeout(function () { putarTahap(1); }, 1150));
+      // 3. Refleksi (2,3 detik)
+      kumpulanTimer.push(setTimeout(function () { putarTahap(2); }, 2300));
+      // 4. Rotasi (3,45 detik)
+      kumpulanTimer.push(setTimeout(function () { putarTahap(3); }, 3450));
+      // Otomatis masuk ke Beranda setelah siklus selesai (~4,65 detik)
+      kumpulanTimer.push(setTimeout(function () { masukKeBeranda(); }, 4650));
+    }
+ 
+    function masukKeBeranda() {
+      kumpulanTimer.forEach(function (t) {
+        clearTimeout(t);
+      });
+      kumpulanTimer = [];
+ 
+      const layarAwalan = document.getElementById('layar-awalan');
+      const kontenUtama = document.getElementById('konten-utama');
+ 
+      layarAwalan.classList.add('opacity-0');
+      setTimeout(function () {
+        layarAwalan.classList.add('hidden');
+        layarAwalan.classList.remove('flex');
+        kontenUtama.classList.remove('hidden');
+        bukaTab('beranda');
+      }, 300);
+    }
+ 
+    // Memutar ulang animasi logo kapan saja saat tombol "Lihat Logo" ditekan
+    function lihatLogo() {
+      jalankanAnimasiLogo();
+    }
+ 
+    // =========================================================================
+    // 2. NAVIGASI TAB ("BERANDA" DAN "KONVERSI")
+    // =========================================================================
+    function bukaTab(namaTab) {
+      const bagianBeranda = document.getElementById('bagian-beranda');
+      const bagianKonversi = document.getElementById('bagian-konversi');
+      const tabBeranda = document.getElementById('tab-beranda');
+      const tabKonversi = document.getElementById('tab-konversi');
+ 
+      if (namaTab === 'beranda') {
+        bagianBeranda.classList.remove('hidden');
+        bagianKonversi.classList.add('hidden');
+ 
+        tabBeranda.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-maroon-950 shadow transition cursor-pointer';
+        tabKonversi.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-maroon-800 text-krem hover:bg-maroon-700 border border-krem/20 transition cursor-pointer';
+      } else {
+        bagianBeranda.classList.add('hidden');
+        bagianKonversi.classList.remove('hidden');
+ 
+        tabKonversi.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-maroon-950 shadow transition cursor-pointer';
+        tabBeranda.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-maroon-800 text-krem hover:bg-maroon-700 border border-krem/20 transition cursor-pointer';
+        konversiDariUtama();
+      }
+    }
+ 
+    // =========================================================================
+    // 3. BERANDA: PENGATUR SUHU TUBAN (24°C - 38°C) & DIAGRAM LINGKARAN
+    // =========================================================================
+    let suhuAktifTuban = 31;
+    let sudutPutaran = 0;
+    const urutanKuadran = ['kata', 'tips', 'lingkungan', 'tubuh'];
+ 
+    const namaTopik = {
+      kata: 'Kata Hari Ini',
+      tips: 'Tips',
+      lingkungan: 'Kondisi Lingkungan',
+      tubuh: 'Kondisi Tubuh',
+    };
+ 
+    // Menentukan bagian kuadran yang sedang berada di posisi penunjuk atas
+    function ambilTopikAktif() {
+      const langkah = ((Math.round(sudutPutaran / 90)) % 4 + 4) % 4;
+      const indeks = (4 - langkah) % 4;
+      return urutanKuadran[indeks];
+    }
+ 
+    // Penjelasan detail namun ringkas sesuai suhu di Tuban (24°C sampai 38°C)
+    function ambilPenjelasanTuban(suhu) {
+      if (suhu >= 35) {
+        return {
+          status: 'Udara Panas',
+          kata: '<p class="font-bold text-maroon-900">“Terik boleh menyengat, namun pikiran harus tetap tenang dan terarah.”</p><p>Suhu ' + suhu + '°C berada di sisi hangat-panas wilayah Tuban; atur waktu belajar dan istirahat agar energi tetap terjaga.</p>',
+          tips: '<ul class="list-disc pl-5 space-y-1.5"><li>Minum air putih secara teratur sebelum merasa terlalu haus.</li><li>Gunakan topi, payung, atau pakaian tipis menyerap keringat saat beraktivitas di luar.</li><li>Kurangi kegiatan fisik berat pada tengah hari yang terik.</li></ul>',
+          lingkungan: '<ul class="list-disc pl-5 space-y-1.5"><li>Sinar matahari terasa terik dengan suhu udara yang cukup tinggi di Tuban.</li><li>Area terbuka, jalan beraspal, dan pesisir melepaskan panas lebih kuat.</li><li>Udara terasa lebih kering sehingga penguapan berlangsung cepat.</li></ul>',
+          tubuh: '<ul class="list-disc pl-5 space-y-1.5"><li>Kelenjar keringat bekerja lebih aktif untuk membantu mendinginkan tubuh.</li><li>Cairan tubuh lebih cepat berkurang apabila kurang minum.</li><li>Dapat menimbulkan rasa gerah, cepat lelah, atau pusing ringan bila terlalu lama terkena panas.</li></ul>',
+        };
+      } else if (suhu >= 31) {
+        return {
+          status: 'Hangat Pesisir',
+          kata: '<p class="font-bold text-maroon-900">“Hangatnya udara pesisir menjadi pengingat untuk tetap semangat dan fokus.”</p><p>Suhu ' + suhu + '°C menggambarkan kehangatan khas Tuban yang masih terbantu angin laut di sekitar pesisir.</p>',
+          tips: '<ul class="list-disc pl-5 space-y-1.5"><li>Bawa botol air minum saat bersekolah atau berkegiatan di luar ruangan.</li><li>Pilih tempat teduh atau berventilasi baik saat beristirahat.</li><li>Kenakan pakaian yang ringan dan nyaman dipakai.</li></ul>',
+          lingkungan: '<ul class="list-disc pl-5 space-y-1.5"><li>Udara terasa hangat dengan cahaya matahari yang cukup terang.</li><li>Angin dari arah laut di pesisir Tuban membantu meredakan rasa panas.</li><li>Lingkungan cukup mendukung kegiatan sehari-hari bila diatur waktunya.</li></ul>',
+          tubuh: '<ul class="list-disc pl-5 space-y-1.5"><li>Tubuh mengeluarkan keringat ringan untuk menjaga suhu tetap seimbang.</li><li>Rasa haus muncul bertahap saat tubuh banyak bergerak.</li><li>Stamina tetap terjaga selama kebutuhan air putih tercukupi.</li></ul>',
+        };
+      } else if (suhu >= 27) {
+        return {
+          status: 'Sejuk Nyaman',
+          kata: '<p class="font-bold text-maroon-900">“Suhu yang pas membuat pikiran lebih jernih dan langkah terasa ringan.”</p><p>Pada suhu ' + suhu + '°C, udara di Tuban terasa nyaman untuk belajar, berdiskusi, maupun beraktivitas ringan.</p>',
+          tips: '<ul class="list-disc pl-5 space-y-1.5"><li>Manfaatkan suhu yang nyaman ini untuk belajar atau berolahraga ringan.</li><li>Tetap minum air putih secukupnya agar tubuh tetap segar.</li><li>Jaga sirkulasi udara ruangan agar tetap bersih.</li></ul>',
+          lingkungan: '<ul class="list-disc pl-5 space-y-1.5"><li>Udara terasa cukup nyaman dan tidak terlalu menyengat.</li><li>Panas matahari terasa lebih bersahabat, sering dijumpai pagi atau sore.</li><li>Suasana sekitar terasa lebih tenang dan kondusif.</li></ul>',
+          tubuh: '<ul class="list-disc pl-5 space-y-1.5"><li>Suhu tubuh berada pada kondisi seimbang tanpa kerja pendinginan berlebih.</li><li>Keringat keluar minimal saat beraktivitas santai.</li><li>Konsentrasi dan kenyamanan tubuh cenderung lebih stabil.</li></ul>',
+        };
+      } else {
+        return {
+          status: 'Udara Dingin',
+          kata: '<p class="font-bold text-maroon-900">“Udara boleh terasa dingin, namun semangat harus tetap hangat.”</p><p>Suhu ' + suhu + '°C berada di sisi dingin wilayah Tuban, biasanya terasa pada malam hari, dini hari, atau saat berangin.</p>',
+          tips: '<ul class="list-disc pl-5 space-y-1.5"><li>Gunakan jaket atau baju lengan panjang terutama saat malam atau pagi.</li><li>Konsumsi makanan atau minuman hangat secukupnya bila diperlukan.</li><li>Tutup celah angin jika udara terasa terlalu dingin di dalam rumah.</li></ul>',
+          lingkungan: '<ul class="list-disc pl-5 space-y-1.5"><li>Suhu udara lebih rendah dibandingkan rata-rata hangat harian di Tuban.</li><li>Hembusan angin terasa lebih dingin di kulit, terutama di ruang terbuka.</li><li>Suasana malam atau pagi hari terasa lebih tenang dan sejuk.</li></ul>',
+          tubuh: '<ul class="list-disc pl-5 space-y-1.5"><li>Tubuh mengurangi keringat untuk menahan panas di dalam tubuh.</li><li>Pembuluh darah dekat kulit menyempit dan dapat memicu sedikit menggigil.</li><li>Tubuh membutuhkan kehangatan tambahan agar nyaman beristirahat.</li></ul>',
+        };
+      }
+    }
+ 
+    function aturSuhuTuban(nilaiBaru) {
+      suhuAktifTuban = Number(nilaiBaru);
+      document.getElementById('slider-suhu-tuban').value = suhuAktifTuban;
+      document.getElementById('angka-derajat-aktif').textContent = suhuAktifTuban + '°C';
+      document.getElementById('teks-tengah-lingkaran').textContent = suhuAktifTuban + '°C';
+      document.getElementById('suhu-di-panel').textContent = suhuAktifTuban + '°C';
+ 
+      const data = ambilPenjelasanTuban(suhuAktifTuban);
+      document.getElementById('status-suhu-singkat').textContent = data.status;
+      perbaruiPanelKanan();
+    }
+ 
+    function ubahSuhuLangkah(selisih) {
+      const suhuBaru = Math.min(38, Math.max(24, suhuAktifTuban + selisih));
+      aturSuhuTuban(suhuBaru);
+    }
+ 
+    function putarDiagram(arah) {
+      if (arah === 'kanan') {
+        sudutPutaran += 90;
+      } else {
+        sudutPutaran -= 90;
+      }
+ 
+      const roda = document.getElementById('roda-lingkaran');
+      roda.style.transform = 'rotate(' + sudutPutaran + 'deg)';
+ 
+      // Putar balik teks label agar tetap tegak dan gampang dibaca
+      const semuaLabel = document.querySelectorAll('.teks-tetap-tegak');
+      semuaLabel.forEach(function (label) {
+        label.style.transform = 'rotate(' + (-sudutPutaran) + 'deg)';
+      });
+ 
+      perbaruiPanelKanan();
+    }
+ 
+    function perbaruiPanelKanan() {
+      const topik = ambilTopikAktif();
+      const data = ambilPenjelasanTuban(suhuAktifTuban);
+ 
+      document.getElementById('label-topik-aktif').textContent = namaTopik[topik];
+      document.getElementById('judul-bagian-aktif').textContent = namaTopik[topik];
+      document.getElementById('isi-penjelasan-aktif').innerHTML = data[topik];
+    }
+ 
+    // =========================================================================
+    // 4. KONVERSI SUHU (°C, °R, °F, K) & CARA MENGHITUNG
+    // =========================================================================
+    function rapikanAngka(angka) {
+      if (!Number.isFinite(angka)) return 0;
+      return Math.round(angka * 100) / 100;
+    }
+ 
+    function formatTeksAngka(angka) {
+      return String(rapikanAngka(angka)).replace('.', ',');
+    }
+ 
+    function hitungDariCelsius(c) {
+      const r = (4 / 5) * c;
+      const f = (9 / 5) * c + 32;
+      const k = c + 273.15;
+ 
+      document.getElementById('kotak-c').value = rapikanAngka(c);
+      document.getElementById('kotak-r').value = rapikanAngka(r);
+      document.getElementById('kotak-f').value = rapikanAngka(f);
+      document.getElementById('kotak-k').value = rapikanAngka(k);
+ 
+      return { c: c, r: r, f: f, k: k };
+    }
+ 
+    function ubahKeCelsius(nilai, satuan) {
+      if (satuan === 'C') return nilai;
+      if (satuan === 'R') return (5 / 4) * nilai;
+      if (satuan === 'F') return (5 / 9) * (nilai - 32);
+      if (satuan === 'K') return nilai - 273.15;
+      return nilai;
+    }
+ 
+    function konversiDariUtama() {
+      const mentah = parseFloat(document.getElementById('input-suhu-utama').value);
+      const satuan = document.getElementById('pilih-satuan-utama').value;
+      const nilai = Number.isNaN(mentah) ? 0 : mentah;
+ 
+      const c = ubahKeCelsius(nilai, satuan);
+      const hasil = hitungDariCelsius(c);
+      tampilkanCaraHitung(nilai, satuan, hasil);
+    }
+ 
+    function konversiDariKotak(satuanSumber) {
+      const idKotak = {
+        C: 'kotak-c',
+        R: 'kotak-r',
+        F: 'kotak-f',
+        K: 'kotak-k',
+      };
+      const mentah = parseFloat(document.getElementById(idKotak[satuanSumber]).value);
+      const nilai = Number.isNaN(mentah) ? 0 : mentah;
+ 
+      document.getElementById('pilih-satuan-utama').value = satuanSumber;
+      document.getElementById('input-suhu-utama').value = nilai;
+ 
+      const c = ubahKeCelsius(nilai, satuanSumber);
+      const hasil = hitungDariCelsius(c);
+      tampilkanCaraHitung(nilai, satuanSumber, hasil);
+    }
+ 
+    function tampilkanCaraHitung(nilaiAsal, satuanAsal, hasil) {
+      const nStr = formatTeksAngka(nilaiAsal);
+      const cStr = formatTeksAngka(hasil.c);
+      const rStr = formatTeksAngka(hasil.r);
+      const fStr = formatTeksAngka(hasil.f);
+      const kStr = formatTeksAngka(hasil.k);
+ 
+      let langkahKeC = '';
+      if (satuanAsal === 'C') {
+        langkahKeC = '<div class="p-3.5 rounded-2xl bg-lembut/80 border border-maroon-900/10"><span class="font-bold text-maroon-900">1. Celcius (°C):</span> Sudah dalam Celcius, hasilnya <strong>' + cStr + '°C</strong>.</div>';
+      } else if (satuanAsal === 'R') {
+        langkahKeC = '<div class="p-3.5 rounded-2xl bg-lembut/80 border border-maroon-900/10"><span class="font-bold text-maroon-900">1. Ke Celcius (°C):</span> (5 / 4) × ' + nStr + ' = <strong>' + cStr + '°C</strong>.</div>';
+      } else if (satuanAsal === 'F') {
+        langkahKeC = '<div class="p-3.5 rounded-2xl bg-lembut/80 border border-maroon-900/10"><span class="font-bold text-maroon-900">1. Ke Celcius (°C):</span> (5 / 9) × (' + nStr + ' − 32) = <strong>' + cStr + '°C</strong>.</div>';
+      } else if (satuanAsal === 'K') {
+        langkahKeC = '<div class="p-3.5 rounded-2xl bg-lembut/80 border border-maroon-900/10"><span class="font-bold text-maroon-900">1. Ke Celcius (°C):</span> ' + nStr + ' − 273,15 = <strong>' + cStr + '°C</strong>.</div>';
+      }
+ 
+      const langkahKeR = '<div class="p-3.5 rounded-2xl bg-white border border-gray-200"><span class="font-bold text-maroon-900">2. Ke Reamur (°R):</span> (4 / 5) × ' + cStr + ' = <strong>' + rStr + '°R</strong>.</div>';
+      const langkahKeF = '<div class="p-3.5 rounded-2xl bg-white border border-gray-200"><span class="font-bold text-maroon-900">3. Ke Fahrenheit (°F):</span> (9 / 5) × ' + cStr + ' + 32 = <strong>' + fStr + '°F</strong>.</div>';
+      const langkahKeK = '<div class="p-3.5 rounded-2xl bg-white border border-gray-200"><span class="font-bold text-maroon-900">4. Ke Kelvin (K):</span> ' + cStr + ' + 273,15 = <strong>' + kStr + ' K</strong>.</div>';
+ 
+      document.getElementById('langkah-hitung').innerHTML = langkahKeC + langkahKeR + langkahKeF + langkahKeK;
+    }
+ 
+    // =========================================================================
+    // 5. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', function () {
+      aturSuhuTuban(31);
+      konversiDariUtama();
+      jalankanAnimasiLogo();
+    });
+  </script>
+</body>
+</html>
+ 
+
